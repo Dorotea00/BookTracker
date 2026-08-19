@@ -1,0 +1,101 @@
+:root {
+    --bt-primary: #5b4b8a;
+    --bt-primary-dark: #44366e;
+    --bt-bg: #f7f6fb;
+    --bt-card: #ffffff;
+    --bt-text: #242038;
+}
+
+body {
+    background: var(--bt-bg);
+    color: var(--bt-text);
+}
+
+.app-nav {
+    background: linear-gradient(135deg, var(--bt-primary), var(--bt-primary-dark));
+    box-shadow: 0 3px 15px rgba(0,0,0,.08);
+}
+
+.hero {
+    background: linear-gradient(135deg, #eee9ff, #ffffff);
+    border: 1px solid #e3ddf7;
+    border-radius: 24px;
+    padding: 2.5rem;
+}
+
+.stat-card, .app-card {
+    border: 0;
+    border-radius: 18px;
+    background: var(--bt-card);
+    box-shadow: 0 8px 25px rgba(52, 43, 86, .08);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.book-row:hover {
+    background: #faf9fe;
+}
+
+.progress {
+    height: 9px;
+    border-radius: 999px;
+}
+
+.badge-status {
+    border-radius: 999px;
+    padding: .45rem .7rem;
+    font-weight: 600;
+}
+
+.status-want-to-read { background: #eee7ff; color: #5b4b8a; }
+.status-reading { background: #fff0d7; color: #9a6500; }
+.status-completed { background: #def7e8; color: #137333; }
+.status-abandoned { background: #fce1e1; color: #a12f2f; }
+
+.cover-placeholder {
+    min-height: 150px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #5b4b8a, #8b75bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3.5rem;
+}
+
+.section-title {
+    font-weight: 800;
+}
+
+.table > :not(caption) > * > * {
+    padding: .95rem .75rem;
+}
+
+.form-card {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.chart-box {
+    min-height: 330px;
+}
+
+/* Razmak između stavki navigacije */
+.app-nav .navbar-nav {
+    display: flex;
+    gap: 50px;
+}
+
+.app-nav .navbar-nav .nav-item {
+    margin: 0;
+}
+
+.app-nav .navbar-nav .nav-link {
+    padding-left: 0;
+    padding-right: 0;
+    color: white;
+    font-weight: 500;
+}

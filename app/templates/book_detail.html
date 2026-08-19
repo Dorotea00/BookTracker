@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · BookTracker{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><div class="text-muted small mb-1">{{ book.genre }} · {{ book.year }}</div><h1 class="section-title h2 mb-1">{{ book.title }}</h1><p class="text-muted mb-0">{{ book.author.full_name() }}</p></div>
+    <div class="d-flex gap-2"><a class="btn btn-outline-dark" href="{{ url_for('edit_book', book_id=book.id) }}">Uredi</a><form class="js-confirm-delete" method="post" action="{{ url_for('delete_book', book_id=book.id) }}"><button class="btn btn-outline-danger">Obriši</button></form></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="app-card p-4 h-100">
+            <div class="cover-placeholder mb-4">📖</div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Status</span><span class="badge-status status-{{ book.status|lower|replace(' ', '-') }}">{{ book.status }}</span></div>
+            <hr>
+            <div class="d-flex justify-content-between mb-2"><span class="text-muted">Napredak</span><strong>{{ book.progress_percent() }}%</strong></div>
+            <div class="progress mb-2"><div class="progress-bar bg-success" style="width: {{ book.progress_percent() }}%"></div></div>
+            <div class="small text-muted mb-3">{{ book.current_page }} / {{ book.pages }} stranica</div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Ocjena</span><strong>{% if book.rating %}{{ book.rating }}/5 ⭐{% else %}Nije ocijenjeno{% endif %}</strong></div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="app-card p-4 mb-4">
+            <h2 class="section-title h5">Dodaj sesiju čitanja</h2>
+            <p class="text-muted small">Upisivanjem sesije automatski se povećava napredak knjige.</p>
+            <form method="post" action="{{ url_for('create_reading_session') }}" class="row g-3">
+                <input type="hidden" name="book_id" value="{{ book.id }}">
+                <div class="col-md-4"><label class="form-label">Pročitano stranica</label><input required type="number" min="1" max="{{ book.pages - book.current_page }}" name="pages_read" class="form-control"></div>
+                <div class="col-md-4"><label class="form-label">Datum</label><input required type="date" name="date" value="{{ current_date if current_date is defined else '' }}" class="form-control"></div>
+                <div class="col-md-4"><label class="form-label">Trajanje (min)</label><input required type="number" min="1" name="minutes" class="form-control"></div>
+                <div class="col-12"><button class="btn btn-dark" {% if book.current_page >= book.pages %}disabled{% endif %}>Spremi sesiju</button></div>
+            </form>
+        </div>
+
+        <div class="app-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="section-title h5 mb-0">Povijest čitanja</h2><span class="text-muted small">{{ sessions|length }} sesija</span></div>
+            <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Datum</th><th>Stranice</th><th>Min.</th><th></th></tr></thead><tbody>
+            {% for session in sessions %}<tr><td>{{ session.date.strftime('%d.%m.%Y.') }}</td><td>{{ session.pages_read }}</td><td>{{ session.minutes }}</td><td class="text-end"><form class="js-confirm-delete" method="post" action="{{ url_for('delete_reading_session', session_id=session.id) }}"><button class="btn btn-sm btn-outline-danger">Obriši</button></form></td></tr>{% else %}<tr><td colspan="4" class="text-center text-muted py-4">Nema zabilježenih sesija.</td></tr>{% endfor %}
+            </tbody></table></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

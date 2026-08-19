@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Autori · BookTracker{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4"><div class="app-card p-4"><h1 class="section-title h4">Dodaj autora</h1><form method="post" action="{{ url_for('create_author') }}"><div class="mb-3"><label class="form-label">Ime</label><input class="form-control" name="name" required></div><div class="mb-3"><label class="form-label">Prezime</label><input class="form-control" name="surname" required></div><button class="btn btn-dark">Dodaj</button></form></div></div>
+    <div class="col-lg-8"><div class="app-card p-4"><h2 class="section-title h4 mb-3">Autori</h2><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Autor</th><th>Broj knjiga</th><th></th></tr></thead><tbody>{% for author in authors %}<tr><td>{{ author.full_name() }}</td><td>{{ author.books|length }}</td><td class="text-end">{% if not author.books %}<form class="js-confirm-delete d-inline" method="post" action="{{ url_for('delete_author', author_id=author.id) }}"><button class="btn btn-sm btn-outline-danger">Obriši</button></form>{% else %}<span class="text-muted small">Ima povezane knjige</span>{% endif %}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted py-4">Nema autora.</td></tr>{% endfor %}</tbody></table></div></div></div>
+</div>
+{% endblock %}

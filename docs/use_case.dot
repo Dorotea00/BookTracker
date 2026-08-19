@@ -1,0 +1,27 @@
+digraph UseCase {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.35, ranksep=0.8, fontname="Arial"];
+  node [fontname="Arial", shape=ellipse, style="filled", fillcolor="#f4efff", color="#6f5aa8", penwidth=1.5];
+  edge [color="#666666", penwidth=1.2];
+
+  user [label="Korisnik", shape=box, style="rounded,filled", fillcolor="#5b4b8a", fontcolor="white", color="#5b4b8a"];
+
+  add_book [label="Dodaj knjigu"];
+  view_books [label="Pregledaj knjige"];
+  edit_book [label="Uredi knjigu"];
+  delete_book [label="Obriši knjigu"];
+  search_filter [label="Pretraži / filtriraj knjige"];
+  rate_book [label="Ocijeni knjigu"];
+  track_reading [label="Zabilježi čitanje"];
+  manage_authors [label="Upravljaj autorima"];
+  view_stats [label="Pregledaj statistiku"];
+
+  user -> add_book;
+  user -> view_books;
+  user -> edit_book;
+  user -> delete_book;
+  user -> search_filter;
+  user -> rate_book;
+  user -> track_reading;
+  user -> manage_authors;
+  user -> view_stats;
+}

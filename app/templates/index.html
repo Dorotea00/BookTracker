@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · BookTracker{% endblock %}
+{% block content %}
+<div class="hero mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-dark-subtle text-dark mb-3">Osobna knjižnica i praćenje čitanja</span>
+            <h1 class="display-5 fw-bold mb-3">Prati knjige. Prati napredak. Čitaj više.</h1>
+            <p class="lead text-muted mb-4">BookTracker omogućuje evidenciju knjiga, autora i čitanja te pruža pregled statistike kroz jednostavno web sučelje.</p>
+            <a class="btn btn-dark btn-lg" href="{{ url_for('new_book') }}">+ Dodaj knjigu</a>
+            <a class="btn btn-outline-dark btn-lg ms-2" href="{{ url_for('statistics') }}">Pogledaj statistiku</a>
+        </div>
+        <div class="col-lg-4">
+            <div class="cover-placeholder">📚</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-3"><div class="stat-card p-4"><div class="text-muted">Ukupno knjiga</div><div class="stat-number">{{ total_books }}</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card p-4"><div class="text-muted">Trenutno čitam</div><div class="stat-number">{{ reading }}</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card p-4"><div class="text-muted">Pročitano</div><div class="stat-number">{{ completed }}</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card p-4"><div class="text-muted">Ukupni napredak</div><div class="stat-number">{{ overall_progress }}%</div></div></div>
+</div>
+
+<div class="app-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div><h2 class="section-title h4 mb-1">Ukupni napredak čitanja</h2><div class="text-muted">{{ read_pages }} od {{ total_pages }} stranica</div></div>
+        <strong>{{ overall_progress }}%</strong>
+    </div>
+    <div class="progress"><div class="progress-bar bg-success" style="width: {{ overall_progress }}%"></div></div>
+</div>
+
+<div class="app-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title h4 mb-0">Nedavno dodane knjige</h2>
+        <a href="{{ url_for('books') }}" class="btn btn-sm btn-outline-dark">Sve knjige</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Naslov</th><th>Autor</th><th>Status</th><th>Napredak</th></tr></thead>
+            <tbody>
+            {% for book in books %}
+                <tr class="book-row">
+                    <td><a class="fw-semibold text-decoration-none" href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></td>
+                    <td>{{ book.author.full_name() }}</td>
+                    <td><span class="badge-status status-{{ book.status|lower|replace(' ', '-') }}">{{ book.status }}</span></td>
+                    <td style="min-width: 180px"><div class="progress mb-1"><div class="progress-bar" style="width: {{ book.progress_percent() }}%"></div></div><small>{{ book.progress_percent() }}%</small></td>
+                </tr>
+            {% else %}<tr><td colspan="4" class="text-center text-muted py-4">Još nema knjiga.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

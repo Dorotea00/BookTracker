@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · BookTracker{% endblock %}
+{% block content %}
+<div class="app-card p-4 form-card">
+    <div class="mb-4"><h1 class="section-title h2">{{ page_title }}</h1><p class="text-muted">Unesite podatke o knjizi.</p></div>
+    {% set values = form if form is defined else book %}
+    <form method="post" action="{{ url_for('create_book') if book is none else url_for('update_book', book_id=book.id) }}">
+        <div class="row g-3">
+            <div class="col-md-8"><label class="form-label">Naslov *</label><input required class="form-control" name="title" value="{{ values.get('title','') if form is defined else book.title }}"></div>
+            <div class="col-md-4"><label class="form-label">Autor *</label><select required class="form-select" name="author_id"><option value="">Odaberi autora</option>{% for a in authors %}<option value="{{ a.id }}" {% if (form is defined and form.get('author_id')|int == a.id) or (book and book.author.id == a.id) %}selected{% endif %}>{{ a.full_name() }}</option>{% endfor %}</select></div>
+            <div class="col-md-5"><label class="form-label">Žanr *</label><input required class="form-control" name="genre" value="{{ values.get('genre','') if form is defined else book.genre }}" placeholder="Fantasy"></div>
+            <div class="col-md-3"><label class="form-label">Godina *</label><input required type="number" class="form-control" name="year" value="{{ values.get('year','') if form is defined else book.year }}"></div>
+            <div class="col-md-2"><label class="form-label">Stranice *</label><input required type="number" min="1" class="form-control" name="pages" value="{{ values.get('pages','') if form is defined else book.pages }}"></div>
+            <div class="col-md-2"><label class="form-label">Ocjena</label><input type="number" min="1" max="5" step="0.5" class="form-control" name="rating" value="{{ values.get('rating','') if form is defined else (book.rating if book.rating else '') }}"></div>
+            <div class="col-md-5"><label class="form-label">Status *</label><select class="form-select" name="status">{% for s in ['Want to Read','Reading','Completed','Abandoned'] %}<option value="{{ s }}" {% if (form is defined and form.get('status') == s) or (book and book.status == s) or (book is none and s == 'Want to Read') %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+            <div class="col-md-4"><label class="form-label">Trenutna stranica *</label><input required type="number" min="0" class="form-control" name="current_page" value="{{ values.get('current_page','0') if form is defined else book.current_page }}"></div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-4"><a class="btn btn-outline-secondary" href="{{ url_for('books') }}">Odustani</a><button class="btn btn-dark">Spremi</button></div>
+    </form>
+</div>
+{% endblock %}

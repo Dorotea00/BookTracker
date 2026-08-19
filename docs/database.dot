@@ -1,0 +1,10 @@
+digraph Database {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.5, ranksep=1.0];
+  node [shape=record, style="rounded,filled", fillcolor="#f7f2ff", color="#6f5aa8", fontname="Arial", penwidth=1.5];
+  edge [color="#666666", fontname="Arial", penwidth=1.2];
+  author [label="{AUTHOR|id : PK|name|surname}"];
+  book [label="{BOOK|id : PK|title|author_id : FK|genre|year|pages|status|rating|current_page|date_added}"];
+  session [label="{READING_SESSION|id : PK|book_id : FK|pages_read|date|minutes}"];
+  author -> book [label="1 : N"];
+  book -> session [label="1 : N"];
+}

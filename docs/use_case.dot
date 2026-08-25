@@ -1,26 +1,56 @@
 digraph UseCase {
-  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.35, ranksep=0.8, fontname="Arial"];
-  node [fontname="Arial", shape=ellipse, style="filled", fillcolor="#f4efff", color="#6f5aa8", penwidth=1.5];
-  edge [color="#666666", penwidth=1.2];
+  graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.85, fontname="Arial", splines=polyline];
+  node [fontname="Arial", shape=ellipse, style="filled", fillcolor="#f4efff", color="#6f5aa8", penwidth=1.5, margin="0.18,0.10"];
+  edge [color="#555555", penwidth=1.1, arrowsize=0.7, fontname="Arial", fontsize=9];
 
-  user [label="Korisnik", shape=box, style="rounded,filled", fillcolor="#5b4b8a", fontcolor="white", color="#5b4b8a"];
+  user [label="Korisnik", shape=box, style="rounded,filled", fillcolor="#5b4b8a", fontcolor="white", color="#5b4b8a", fontsize=13];
 
-  add_book [label="Dodaj knjigu"];
-  view_books [label="Pregledaj knjige"];
-  edit_book [label="Uredi knjigu"];
-  delete_book [label="Obriši knjigu"];
-  search_filter [label="Pretraži / filtriraj knjige"];
-  rate_book [label="Ocijeni knjigu"];
-  track_reading [label="Zabilježi čitanje"];
-  manage_authors [label="Upravljaj autorima"];
-  view_stats [label="Pregledaj statistiku"];
+  subgraph cluster_system {
+    label="BookTracker";
+    labelloc="t";
+    fontsize=18;
+    fontname="Arial Bold";
+    color="#777777";
+    penwidth=1.5;
+    style="rounded";
 
-  user -> add_book;
-  user -> view_books;
-  user -> edit_book;
-  user -> delete_book;
+    manage_books [label="Upravljaj knjigama"];
+    add_book [label="Dodaj knjigu"];
+    view_books [label="Pregledaj knjige"];
+    edit_book [label="Uredi knjigu"];
+    delete_book [label="Obriši knjigu"];
+    rate_book [label="Ocijeni knjigu"];
+    search_filter [label="Pretraži i filtriraj\nknjige"];
+
+    track_reading [label="Prati čitanje"];
+    log_session [label="Zabilježi sesiju\nčitanja"];
+    update_progress [label="Ažuriraj napredak\ni status"];
+
+    manage_authors [label="Upravljaj autorima"];
+    add_author [label="Dodaj autora"];
+    view_authors [label="Pregledaj autore"];
+    delete_author [label="Obriši autora"];
+
+    view_stats [label="Pregledaj statistiku"];
+
+    manage_books -> add_book [style=dashed, label="«include»"];
+    manage_books -> view_books [style=dashed, label="«include»"];
+    manage_books -> edit_book [style=dashed, label="«include»"];
+    manage_books -> delete_book [style=dashed, label="«include»"];
+    manage_books -> rate_book [style=dashed, label="«include»"];
+
+    search_filter -> view_books [style=dashed, label="«extend»"];
+
+    track_reading -> log_session [style=dashed, label="«include»"];
+    track_reading -> update_progress [style=dashed, label="«include»"];
+
+    manage_authors -> add_author [style=dashed, label="«include»"];
+    manage_authors -> view_authors [style=dashed, label="«include»"];
+    manage_authors -> delete_author [style=dashed, label="«include»"];
+  }
+
+  user -> manage_books;
   user -> search_filter;
-  user -> rate_book;
   user -> track_reading;
   user -> manage_authors;
   user -> view_stats;
